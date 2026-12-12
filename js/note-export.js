@@ -104,8 +104,8 @@ export async function exportNoteAsPng(messageText) {
   ctx.stroke();
 
   ctx.fillStyle = '#873D42';
-  ctx.font = '400 58px "Sacramento", Georgia, cursive';
-  ctx.fillText('Con cariño, Ajover Darnel', width / 2, 1068);
+  ctx.font = '400 48px "Sacramento", Georgia, cursive';
+  ctx.fillText('Con cariño, el equipo de Calidad y SST', width / 2, 1068);
 
   ctx.fillStyle = '#665647';
   ctx.font = '600 22px "Plus Jakarta Sans", -apple-system, sans-serif';
@@ -254,7 +254,7 @@ function openExportModal(canvas, dataUrl, fileName) {
           try {
             await navigator.share({
               files: [file],
-              title: 'Mi notita de Navidad — Ajover Darnel 2026',
+              title: 'Mi notita de Navidad — Equipo de Calidad y SST 2026',
               text: 'Un año de recuerdos, una Navidad de esperanza.'
             });
           } catch {
