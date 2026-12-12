@@ -17,12 +17,26 @@ export function initMusicController() {
   }
 
   audioEl.volume = 0.35;
+  audioEl.loop = false;
 
+  const START_OFFSET_SECONDS = 10;
   let isPlaying = false;
   let useSynthFallback = false;
   let audioCtx = null;
   let synthTimer = null;
   let masterGain = null;
+
+  function seekToStartOffset() {
+    try {
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > START_OFFSET_SECONDS) {
+        audioEl.currentTime = START_OFFSET_SECONDS;
+      } else if (!Number.isFinite(audioEl.duration)) {
+        audioEl.currentTime = START_OFFSET_SECONDS;
+      }
+    } catch {
+      // Algunos navegadores requieren esperar loadedmetadata antes de ajustar currentTime
+    }
+  }
 
   function updateUI(playing) {
     isPlaying = playing;
@@ -112,7 +126,15 @@ export function initMusicController() {
 
   async function start() {
     try {
+      if (audioEl.readyState >= 1) {
+        seekToStartOffset();
+      } else {
+        audioEl.addEventListener('loadedmetadata', seekToStartOffset, { once: true });
+      }
       await audioEl.play();
+      if (audioEl.currentTime < START_OFFSET_SECONDS) {
+        seekToStartOffset();
+      }
       useSynthFallback = false;
       updateUI(true);
     } catch {
@@ -147,6 +169,11 @@ export function initMusicController() {
       updateUI(false);
     }
   }
+
+  audioEl.addEventListener('ended', () => {
+    seekToStartOffset();
+    audioEl.play().catch(() => updateUI(false));
+  });
 
   audioEl.addEventListener('error', () => {
     useSynthFallback = true;
