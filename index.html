@@ -86,6 +86,9 @@
        ESCENA 1. BIENVENIDA: «ANTES DE DESPEDIR ESTE AÑO...»
        ========================================================= -->
   <header class="scene-welcome" id="escena-bienvenida" aria-label="Bienvenida navideña">
+    <!-- Marco editorial dorado sutil -->
+    <div class="welcome-frame" aria-hidden="true"></div>
+
     <!-- Luces cálidas desenfocadas -->
     <div class="bokeh-layer" aria-hidden="true">
       <span class="bokeh bokeh--1"></span>
@@ -143,10 +146,20 @@
             <span>Para ti</span>
           </div>
           <div class="welcome-envelope__front"></div>
+          <div class="welcome-envelope__folds" aria-hidden="true"></div>
           <div class="welcome-envelope__flap"></div>
           <div class="welcome-envelope__seal">
-            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-              <path d="M16 4L18.3 13.7L28 16L18.3 18.3L16 28L13.7 18.3L4 16L13.7 13.7L16 4Z" fill="#D8C19A"/>
+            <svg class="wax-seal-svg" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <radialGradient id="waxGrad1" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#B8565D"/>
+                  <stop offset="55%" stop-color="#873D42"/>
+                  <stop offset="100%" stop-color="#531C20"/>
+                </radialGradient>
+              </defs>
+              <path d="M32 3C36 3 39 5.5 42.5 5.5C46 5.5 49.5 8 52 10.5C54.5 13 57 16.5 57 20C57 23.5 60 27 60 32C60 37 57.5 40 57.5 43.5C57.5 47 54.5 50.5 52 53C49.5 55.5 46 58 42.5 58C39 58 36 60.5 32 60.5C28 60.5 25 58 21.5 58C18 58 14.5 55.5 12 53C9.5 50.5 6.5 47 6.5 43.5C6.5 40 4 37 4 32C4 27 7 23.5 7 20C7 16.5 9.5 13 12 10.5C14.5 8 18 5.5 21.5 5.5C25 5.5 28 3 32 3Z" fill="url(#waxGrad1)"/>
+              <circle cx="32" cy="32" r="21" stroke="rgba(255,228,210,0.22)" stroke-width="1.2"/>
+              <path d="M32 18L34.7 29.3L46 32L34.7 34.7L32 46L29.3 34.7L18 32L29.3 29.3L32 18Z" fill="#E6D2AC"/>
             </svg>
           </div>
         </div>
@@ -531,12 +544,22 @@
             </article>
 
             <div class="note-envelope__pocket" aria-hidden="true"></div>
+            <div class="note-envelope__folds" aria-hidden="true"></div>
             <div class="note-envelope__flap" aria-hidden="true"></div>
 
             <!-- Sello de cera rojo vino con estrella dorada -->
             <div class="note-envelope__seal" id="note-seal" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-                <path d="M16 4L18.3 13.7L28 16L18.3 18.3L16 28L13.7 18.3L4 16L13.7 13.7L16 4Z" fill="#D8C19A"/>
+              <svg class="wax-seal-svg" viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <radialGradient id="waxGrad2" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#B8565D"/>
+                    <stop offset="55%" stop-color="#873D42"/>
+                    <stop offset="100%" stop-color="#531C20"/>
+                  </radialGradient>
+                </defs>
+                <path d="M32 3C36 3 39 5.5 42.5 5.5C46 5.5 49.5 8 52 10.5C54.5 13 57 16.5 57 20C57 23.5 60 27 60 32C60 37 57.5 40 57.5 43.5C57.5 47 54.5 50.5 52 53C49.5 55.5 46 58 42.5 58C39 58 36 60.5 32 60.5C28 60.5 25 58 21.5 58C18 58 14.5 55.5 12 53C9.5 50.5 6.5 47 6.5 43.5C6.5 40 4 37 4 32C4 27 7 23.5 7 20C7 16.5 9.5 13 12 10.5C14.5 8 18 5.5 21.5 5.5C25 5.5 28 3 32 3Z" fill="url(#waxGrad2)"/>
+                <circle cx="32" cy="32" r="21" stroke="rgba(255,228,210,0.22)" stroke-width="1.2"/>
+                <path d="M32 18L34.7 29.3L46 32L34.7 34.7L32 46L29.3 34.7L18 32L29.3 29.3L32 18Z" fill="#E6D2AC"/>
               </svg>
             </div>
           </div>

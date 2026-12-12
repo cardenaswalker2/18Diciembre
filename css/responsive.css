@@ -25,21 +25,21 @@
   }
 
   .note-envelope.is-open {
-    margin-top: 10.5rem;
+    margin-top: 13.5rem;
   }
 
   .note-envelope.is-open .note-card {
-    transform: translateX(-50%) translateY(-148px);
+    transform: translateX(-50%) translateY(-160px) translateZ(24px);
   }
 
   .note-envelope__pine {
-    width: 82px;
-    height: 82px;
-    top: -24px;
+    width: 86px;
+    height: 86px;
+    bottom: -14px;
   }
 
-  .note-envelope__pine--left { left: -14px; }
-  .note-envelope__pine--right { right: -14px; }
+  .note-envelope__pine--left { left: -24px; }
+  .note-envelope__pine--right { right: -24px; }
 
   .stationery-card {
     padding: 1.65rem 1.05rem;
@@ -101,10 +101,10 @@
   }
 
   .note-envelope.is-open {
-    margin-top: 9rem;
+    margin-top: 13rem;
   }
 
   .note-envelope.is-open .note-card {
-    transform: translateX(-50%) translateY(-135px);
+    transform: translateX(-50%) translateY(-155px) translateZ(28px);
   }
 }
