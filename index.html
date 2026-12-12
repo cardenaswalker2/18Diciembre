@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#263E33" />
+  <meta name="description" content="Un año de recuerdos, una Navidad de esperanza. Un detalle especial de Ajover Darnel para ti — 18 de diciembre de 2026." />
+  <title>Un año de recuerdos, una Navidad de esperanza · Ajover Darnel</title>
+
+  <!-- Tipografías editoriales con carga optimizada y respaldo local -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Sacramento&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="is-locked">
+  <!-- Barra discreta de progreso de lectura -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <!-- Lienzo sutil para nieve ligera y partículas doradas -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Textura sutil de papel algodón editorial -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Navegación mínima de capítulos (visible tras abrir la carta) -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Navegación entre capítulos" hidden>
+    <ul class="chapter-nav__list">
+      <li><a href="#escena-infancia" class="chapter-nav__dot" data-label="Infancia" aria-label="Ir a Infancia"></a></li>
+      <li><a href="#escena-tiempo" class="chapter-nav__dot" data-label="Recorrido" aria-label="Ir a El paso del tiempo"></a></li>
+      <li><a href="#escena-despedida-2026" class="chapter-nav__dot" data-label="2026" aria-label="Ir a Despedida de 2026"></a></li>
+      <li><a href="#escena-agradecimiento" class="chapter-nav__dot" data-label="Gracias" aria-label="Ir a Agradecimiento"></a></li>
+      <li><a href="#escena-2027" class="chapter-nav__dot" data-label="2027" aria-label="Ir a Mirando hacia 2027"></a></li>
+      <li><a href="#escena-notita" class="chapter-nav__dot" data-label="Tu notita" aria-label="Ir a Tu notita"></a></li>
+      <li><a href="#escena-cierre" class="chapter-nav__dot" data-label="Felices fiestas" aria-label="Ir a Cierre final"></a></li>
+    </ul>
+  </nav>
+
+  <!-- Controles flotantes (Música + Volver arriba) -->
+  <div class="floating-controls" id="floating-controls" hidden>
+    <button
+      type="button"
+      class="audio-toggle"
+      id="audio-toggle"
+      aria-label="Pausar música ambiental"
+      aria-pressed="true"
+      title="Pausar o reanudar música ambiental"
+    >
+      <span class="audio-toggle__bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="audio-toggle__label" id="audio-toggle-label">Música</span>
+    </button>
+
+    <button
+      type="button"
+      class="back-to-top"
+      id="back-to-top"
+      aria-label="Volver al inicio de la carta"
+      title="Volver arriba"
+      hidden
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Elemento de audio principal (ruta local configurable) -->
+  <audio id="bg-music" preload="none" loop>
+    <source src="assets/audio/navidad.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =========================================================
+       ESCENA 1. BIENVENIDA: «ANTES DE DESPEDIR ESTE AÑO...»
+       ========================================================= -->
+  <header class="scene-welcome" id="escena-bienvenida" aria-label="Bienvenida navideña">
+    <!-- Luces cálidas desenfocadas -->
+    <div class="bokeh-layer" aria-hidden="true">
+      <span class="bokeh bokeh--1"></span>
+      <span class="bokeh bokeh--2"></span>
+      <span class="bokeh bokeh--3"></span>
+      <span class="bokeh bokeh--4"></span>
+      <span class="bokeh bokeh--5"></span>
+    </div>
+
+    <!-- Ramas de pino decorativas en las esquinas -->
+    <svg class="pine-corner pine-corner--tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M-10 20 C45 30, 95 65, 145 125" stroke="#49634E" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M25 32 L12 68 M45 40 L30 82 M68 54 L48 98 M92 72 L70 116 M114 92 L92 132" stroke="#49634E" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M35 34 L72 22 M58 48 L98 34 M82 65 L122 52 M104 86 L142 74" stroke="#5A7760" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="52" cy="46" r="4.5" fill="#873D42"/>
+      <circle cx="62" cy="54" r="3.8" fill="#A04B51"/>
+      <circle cx="44" cy="56" r="3.5" fill="#873D42"/>
+      <circle cx="115" cy="95" r="3" fill="#D8C19A"/>
+    </svg>
+
+    <svg class="pine-corner pine-corner--br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M230 200 C175 190, 125 155, 75 95" stroke="#49634E" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M195 188 L208 152 M175 180 L190 138 M152 166 L172 122 M128 148 L150 104 M106 128 L128 88" stroke="#49634E" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M185 186 L148 198 M162 172 L122 186 M138 155 L98 168 M116 134 L78 146" stroke="#5A7760" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="168" cy="174" r="4.5" fill="#873D42"/>
+      <circle cx="158" cy="166" r="3.8" fill="#A04B51"/>
+      <circle cx="176" cy="164" r="3.5" fill="#873D42"/>
+      <circle cx="105" cy="125" r="3" fill="#D8C19A"/>
+    </svg>
+
+    <div class="welcome-content">
+      <!-- Estrella delicada -->
+      <div class="welcome-star" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="#D8C19A"/>
+        </svg>
+      </div>
+
+      <p class="brand-eyebrow">AJOVER DARNEL PRESENTA</p>
+
+      <h1 class="welcome-title">«Antes de despedir este año...»</h1>
+
+      <p class="welcome-lead">
+        Hay algo bonito que queremos compartir contigo.<br />
+        Una historia sobre lo que fuimos, todo lo que hemos vivido y la esperanza de lo que está por venir.
+      </p>
+
+      <!-- Sobre navideño central interactivo 3D -->
+      <div class="welcome-envelope-wrap" id="welcome-envelope-wrap">
+        <div class="welcome-envelope__glow" aria-hidden="true"></div>
+        <div class="welcome-envelope" id="welcome-envelope" aria-hidden="true">
+          <div class="welcome-envelope__back"></div>
+          <div class="welcome-envelope__lining"></div>
+          <div class="welcome-envelope__letter">
+            <span>Para ti</span>
+          </div>
+          <div class="welcome-envelope__front"></div>
+          <div class="welcome-envelope__flap"></div>
+          <div class="welcome-envelope__seal">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <path d="M16 4L18.3 13.7L28 16L18.3 18.3L16 28L13.7 18.3L4 16L13.7 13.7L16 4Z" fill="#D8C19A"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary btn-open-letter" id="btn-open-letter">
+        <span>ABRIR MI CARTA</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <p class="welcome-hint">18 de diciembre de 2026 · Toca para comenzar</p>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO NARRATIVO PRINCIPAL
+       ========================================================= -->
+  <main id="main-experience" class="main-experience" hidden>
+
+    <!-- =======================================================
+         ESCENA 2. NUESTRA INFANCIA
+         ======================================================= -->
+    <section class="scene scene--cream scene-childhood" id="escena-infancia" aria-labelledby="title-infancia">
+      <div class="container">
+        <div class="chapter-header reveal-up">
+          <span class="chapter-kicker">Capítulo I · Nuestras raíces</span>
+          <h2 class="chapter-title" id="title-infancia">«¿Te acuerdas de cuando éramos pequeños?»</h2>
+          <div class="editorial-divider" aria-hidden="true">
+            <span class="editorial-divider__line"></span>
+            <svg class="editorial-divider__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="editorial-divider__line"></span>
+          </div>
+        </div>
+
+        <div class="editorial-split">
+          <figure class="editorial-media reveal-up">
+            <div class="photo-frame photo-frame--warm">
+              <img
+                src="assets/images/infancia-recuerdos.jpg"
+                alt="Cuaderno antiguo abierto, avión de papel, lápices de colores y una rama de pino bajo luz cálida de tarde"
+                loading="lazy"
+                width="1024"
+                height="768"
+              />
+            </div>
+            <figcaption class="photo-caption">Los cuadernos, los juegos sencillos y la ilusión sin prisa.</figcaption>
+          </figure>
+
+          <div class="editorial-prose">
+            <p class="prose-lead reveal-up">Hubo un tiempo en el que éramos niños.</p>
+            <p class="reveal-up">
+              Cuando el mundo parecía enorme, nuestros sueños no tenían límites y las preocupaciones eran mucho más pequeñas.
+            </p>
+            <p class="reveal-up">
+              Recordamos aquellas risas que aparecían por cualquier cosa, los juegos que parecían no terminar nunca, las tardes que pasaban demasiado rápido y esa manera tan bonita de encontrar felicidad en los momentos más sencillos.
+            </p>
+
+            <div class="memory-pills reveal-up" aria-label="Pequeños recuerdos de infancia">
+              <span class="memory-pill">Risas sin motivo</span>
+              <span class="memory-pill">Tardes interminables</span>
+              <span class="memory-pill">Sueños sin límites</span>
+            </div>
+
+            <p class="reveal-up">No sabíamos qué nos esperaba.</p>
+            <p class="reveal-up">
+              No imaginábamos cuántas experiencias viviríamos, cuántas personas conoceríamos, cuántas veces tendríamos que empezar de nuevo ni en quiénes nos convertiríamos.
+            </p>
+            <p class="prose-emphasis reveal-up">
+              Y, sin embargo, aquí estamos.<br />
+              Creciendo, aprendiendo y construyendo nuestra propia historia.
+            </p>
+          </div>
+        </div>
+
+        <blockquote class="hero-quote reveal-up">
+          <p>«Ojalá nunca perdamos esa capacidad de sonreír con la misma ilusión con la que lo hacíamos cuando éramos pequeños».</p>
+        </blockquote>
+
+        <div class="scroll-cue reveal-up" aria-hidden="true">
+          <span>Sigue leyendo</span>
+          <span class="scroll-cue__line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ESCENA 3. EL PASO DEL TIEMPO
+         ======================================================= -->
+    <section class="scene scene--ivory scene-time" id="escena-tiempo" aria-labelledby="title-tiempo">
+      <div class="container">
+        <div class="chapter-header reveal-up">
+          <span class="chapter-kicker">Capítulo II · El paso del tiempo</span>
+          <h2 class="chapter-title" id="title-tiempo">Mira todo lo que has recorrido</h2>
+          <div class="editorial-divider" aria-hidden="true">
+            <span class="editorial-divider__line"></span>
+            <svg class="editorial-divider__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+            <span class="editorial-divider__line"></span>
+          </div>
+        </div>
+
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="editorial-media reveal-up">
+            <div class="photo-frame photo-frame--linen">
+              <img
+                src="assets/images/paso-del-tiempo.jpg"
+                alt="Reloj de bolsillo antiguo junto a una carta doblada en papel crema y una pluma sobre lino cálido"
+                loading="lazy"
+                width="1024"
+                height="768"
+              />
+            </div>
+            <figcaption class="photo-caption">Cada etapa dejó una huella silenciosa en quien hoy eres.</figcaption>
+          </figure>
+
+          <div class="editorial-prose">
+            <p class="prose-lead reveal-up">Un día crecimos y casi no nos dimos cuenta.</p>
+            <p class="reveal-up">
+              Llegaron las responsabilidades, los días largos, las decisiones difíciles, los nuevos retos y los sueños que comenzamos a perseguir.
+            </p>
+            <p class="reveal-up">
+              Aprendimos que la vida no siempre sale como la imaginamos. Que algunas cosas toman más tiempo, que hay días en los que sentimos cansancio y que, incluso cuando nadie lo nota, estamos haciendo nuestro mejor esfuerzo.
+            </p>
+            <p class="reveal-up">
+              Pero hay algo que nunca debemos olvidar: esa persona que un día soñaba con llegar lejos sigue viviendo dentro de nosotros.
+            </p>
+          </div>
+        </div>
+
+        <!-- Línea del tiempo ilustrada / afirmaciones progresivas -->
+        <div class="life-timeline" aria-label="Verdades de nuestro recorrido">
+          <div class="life-timeline__item reveal-up">
+            <span class="life-timeline__marker" aria-hidden="true"></span>
+            <p>Todavía tenemos sueños.</p>
+          </div>
+          <div class="life-timeline__item reveal-up">
+            <span class="life-timeline__marker" aria-hidden="true"></span>
+            <p>Todavía tenemos cosas por aprender.</p>
+          </div>
+          <div class="life-timeline__item reveal-up">
+            <span class="life-timeline__marker" aria-hidden="true"></span>
+            <p>Todavía existen caminos por recorrer.</p>
+          </div>
+          <div class="life-timeline__item reveal-up">
+            <span class="life-timeline__marker" aria-hidden="true"></span>
+            <p>Y todavía tenemos muchos motivos para sentirnos orgullosos.</p>
+          </div>
+        </div>
+
+        <blockquote class="hero-quote hero-quote--bordered reveal-up">
+          <p>«No eres la misma persona que comenzó este camino. Has vivido, has aprendido y has llegado más lejos de lo que algunas veces te permites reconocer».</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ESCENA 4. DESPEDIDA DE 2026
+         ======================================================= -->
+    <section class="scene scene--warm-paper scene-2026" id="escena-despedida-2026" aria-labelledby="title-2026">
+      <div class="warm-horizon-glow" aria-hidden="true"></div>
+      <div class="container container--narrow">
+        <div class="chapter-header reveal-up">
+          <span class="chapter-kicker">Capítulo III · Despedida de 2026</span>
+          <h2 class="chapter-title" id="title-2026">«2026, gracias por cada enseñanza»</h2>
+          <div class="editorial-divider" aria-hidden="true">
+            <span class="editorial-divider__line"></span>
+            <span class="editorial-divider__star">✦</span>
+            <span class="editorial-divider__line"></span>
+          </div>
+        </div>
+
+        <div class="editorial-prose editorial-prose--centered">
+          <p class="prose-lead reveal-up">Este año no fue perfecto.</p>
+          <p class="reveal-up">
+            Hubo días llenos de sonrisas y otros en los que las fuerzas parecían no alcanzar. Hubo momentos que nos llenaron de alegría, retos que nos hicieron pensar, situaciones que nos enseñaron a ser más fuertes y experiencias que probablemente recordaremos durante mucho tiempo.
+          </p>
+          <p class="reveal-up">
+            Quizás no conseguimos todo lo que nos propusimos. Quizás algunas cosas no salieron como esperábamos. Quizás tuvimos que cambiar nuestros planes, comenzar de nuevo o aprender a caminar a nuestro propio ritmo.
+          </p>
+          <p class="prose-emphasis reveal-up">
+            Pero incluso en los días difíciles hubo algo que permaneció: nuestras ganas de seguir adelante.
+          </p>
+          <p class="reveal-up">
+            Porque crecer también significa aprender de lo que no salió bien, agradecer lo que sí llegó y entender que cada etapa tiene algo que enseñarnos.
+          </p>
+          <p class="reveal-up">
+            No necesitas haber tenido un año perfecto para sentir orgullo de ti. A veces, simplemente continuar, volver a intentarlo y no perder la esperanza ya representa una gran victoria.
+          </p>
+        </div>
+
+        <!-- Transición visual de luz cálida entre capítulos -->
+        <div class="chapter-light-transition reveal-up" aria-hidden="true">
+          <span class="chapter-light-transition__orb"></span>
+          <span class="chapter-light-transition__label">Cierra este capítulo con paz</span>
+        </div>
+
+        <blockquote class="hero-quote reveal-up">
+          <p>«No permitas que las dificultades de un año te hagan olvidar todas las posibilidades que todavía tiene tu futuro».</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ESCENA 5. AGRADECIMIENTO INSTITUCIONAL
+         ======================================================= -->
+    <section class="scene scene--cream scene-gratitude" id="escena-agradecimiento" aria-labelledby="title-agradecimiento">
+      <div class="container">
+        <div class="stationery-card reveal-up">
+          <div class="stationery-card__top">
+            <span class="brand-monogram">AJOVER DARNEL</span>
+            <span class="stationery-date">18 de diciembre de 2026</span>
+          </div>
+
+          <div class="chapter-header">
+            <span class="chapter-kicker">Capítulo IV · De corazón</span>
+            <h2 class="chapter-title" id="title-agradecimiento">Gracias por ser parte de esta historia</h2>
+          </div>
+
+          <figure class="gratitude-media reveal-up">
+            <div class="photo-frame photo-frame--candle">
+              <img
+                src="assets/images/agradecimiento-hogar.jpg"
+                alt="Velas encendidas, regalo envuelto en lino con cinta rojo vino y ramas de pino bajo luces navideñas cálidas"
+                loading="lazy"
+                width="1024"
+                height="768"
+              />
+            </div>
+          </figure>
+
+          <div class="editorial-prose editorial-prose--letter">
+            <p class="prose-lead reveal-up">En Ajover Darnel queremos compartir contigo unas palabras especiales.</p>
+            <p class="reveal-up">
+              Porque detrás de cada jornada hay personas. Personas con sueños, familias, responsabilidades, metas y muchas historias que merecen ser valoradas.
+            </p>
+            <p class="reveal-up">
+              Cada persona tiene un camino diferente, y cada aporte forma parte de una historia que seguimos construyendo juntos.
+            </p>
+            <p class="reveal-up">
+              Por eso, al llegar al final de este año, queremos darte las gracias. Gracias por formar parte de este camino. Gracias por tu esfuerzo, tu dedicación, tus aprendizajes y por todo aquello que aportaste durante este año.
+            </p>
+            <p class="reveal-up">
+              Queremos que sepas que mereces disfrutar lo que has conseguido, reconocer tus avances y sentir orgullo por la persona en la que te estás convirtiendo.
+            </p>
+            <p class="reveal-up">
+              Hoy queremos desearte algo más que unas felices fiestas. Queremos que tengas tiempo para descansar, momentos para compartir con quienes amas, tranquilidad para disfrutar las pequeñas cosas y nuevas razones para sonreír.
+            </p>
+
+            <p class="letter-callout reveal-up">
+              Porque detrás de cada colaborador hay una persona que también merece ser celebrada.
+            </p>
+
+            <p class="letter-signature reveal-up">Con mucho cariño, Ajover Darnel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ESCENA 6. MIRANDO HACIA 2027
+         ======================================================= -->
+    <section class="scene scene--forest scene-2027" id="escena-2027" aria-labelledby="title-2027">
+      <div class="dawn-stars" aria-hidden="true">
+        <span class="star-dot star-dot--1">✦</span>
+        <span class="star-dot star-dot--2">✦</span>
+        <span class="star-dot star-dot--3">·</span>
+        <span class="star-dot star-dot--4">✦</span>
+        <span class="star-dot star-dot--5">·</span>
+      </div>
+
+      <div class="container container--narrow">
+        <div class="chapter-header chapter-header--light reveal-up">
+          <span class="chapter-kicker">Capítulo V · Lo mejor todavía está por venir</span>
+          <h2 class="chapter-title" id="title-2027">«Un nuevo año, nuevas oportunidades»</h2>
+          <div class="editorial-divider editorial-divider--gold" aria-hidden="true">
+            <span class="editorial-divider__line"></span>
+            <span class="editorial-divider__star">✦</span>
+            <span class="editorial-divider__line"></span>
+          </div>
+        </div>
+
+        <div class="editorial-prose editorial-prose--light editorial-prose--centered">
+          <p class="reveal-up">
+            Que el 2027 llegue con nuevas oportunidades, sueños por cumplir y caminos que nos acerquen a todo aquello que alguna vez imaginamos.
+          </p>
+          <p class="reveal-up">
+            Que nunca falten motivos para levantarnos con ilusión, personas con quienes compartir nuestras alegrías y fuerzas para superar los momentos difíciles.
+          </p>
+          <p class="reveal-up">
+            Que podamos aprender más, crecer más, reír más y disfrutar mucho más de esos pequeños instantes que, sin darnos cuenta, terminan convirtiéndose en los recuerdos más valiosos.
+          </p>
+          <p class="reveal-up">
+            Que tengamos la valentía de intentar aquello que todavía nos da miedo, la paciencia para construir nuestros sueños y la sabiduría para valorar todo lo bueno que ya tenemos.
+          </p>
+          <p class="reveal-up">
+            Y cuando vuelva a terminar otro año, que podamos mirar atrás y decir:
+          </p>
+          <p class="prose-echo reveal-up">
+            «Lo logramos. Crecimos. Lo vivimos. Y todavía nos quedan muchos sueños por cumplir».
+          </p>
+        </div>
+
+        <blockquote class="hero-quote hero-quote--gold reveal-up">
+          <p>«Que el 2027 sea el año en el que te acerques todavía más a la vida que sueñas».</p>
+        </blockquote>
+
+        <div class="scene-cta-wrap reveal-up">
+          <a href="#escena-notita" class="btn-gold-outline" id="btn-to-note">
+            <span>DESCUBRIR TU ÚLTIMO DETALLE</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ESCENA 7. LA GRAN SORPRESA: EL SOBRE CON UNA NOTITA
+         ======================================================= -->
+    <section class="scene scene--cream scene-note" id="escena-notita" aria-labelledby="title-notita">
+      <div class="container container--narrow">
+        <div class="chapter-header reveal-up">
+          <span class="chapter-kicker">Un regalo para llevar contigo</span>
+          <h2 class="chapter-title" id="title-notita">«Antes de terminar, tenemos un último detalle para ti»</h2>
+        </div>
+
+        <p class="note-intro reveal-up">
+          Porque a veces unas pocas palabras pueden llegar justo cuando más las necesitamos. Hemos preparado una pequeña colección de mensajes para acompañarte en esta Navidad y recordarte algo importante: tu historia todavía tiene muchas páginas por escribir.
+        </p>
+
+        <!-- Sobre navideño interactivo 3D -->
+        <div class="note-stage reveal-up" id="note-stage">
+          <div class="note-stage__aura" aria-hidden="true"></div>
+          <div class="note-sparkles" id="note-sparkles" aria-hidden="true"></div>
+
+          <div
+            class="note-envelope"
+            id="note-envelope"
+            role="button"
+            tabindex="0"
+            aria-label="Abrir mi notita navideña"
+            aria-expanded="false"
+          >
+            <!-- Ramas navideñas decorativas detrás del sobre -->
+            <svg class="note-envelope__pine note-envelope__pine--left" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M105 95 C75 75, 50 50, 25 20" stroke="#49634E" stroke-width="2" stroke-linecap="round"/>
+              <path d="M85 80 L92 54 M70 66 L76 40 M54 52 L60 28 M38 36 L44 16" stroke="#49634E" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M82 78 L58 84 M66 64 L42 70 M50 50 L28 54" stroke="#5A7760" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="72" cy="70" r="3.5" fill="#873D42"/>
+              <circle cx="65" cy="76" r="3" fill="#873D42"/>
+            </svg>
+            <svg class="note-envelope__pine note-envelope__pine--right" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M15 95 C45 75, 70 50, 95 20" stroke="#49634E" stroke-width="2" stroke-linecap="round"/>
+              <path d="M35 80 L28 54 M50 66 L44 40 M66 52 L60 28 M82 36 L76 16" stroke="#49634E" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M38 78 L62 84 M54 64 L78 70 M70 50 L92 54" stroke="#5A7760" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="48" cy="70" r="3.5" fill="#873D42"/>
+              <circle cx="55" cy="76" r="3" fill="#873D42"/>
+            </svg>
+
+            <div class="note-envelope__shadow" aria-hidden="true"></div>
+            <div class="note-envelope__back" aria-hidden="true"></div>
+            <div class="note-envelope__lining" aria-hidden="true"></div>
+
+            <!-- Carta interior que emerge -->
+            <article class="note-card" id="note-card" aria-live="polite">
+              <div class="note-card__frame">
+                <span class="note-card__eyebrow">Un detalle para ti</span>
+                <p class="note-card__message" id="note-message"></p>
+                <div class="note-card__footer">
+                  <span class="note-card__sign">Con cariño, Ajover Darnel</span>
+                  <span class="note-card__year">Navidad 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="note-envelope__pocket" aria-hidden="true"></div>
+            <div class="note-envelope__flap" aria-hidden="true"></div>
+
+            <!-- Sello de cera rojo vino con estrella dorada -->
+            <div class="note-envelope__seal" id="note-seal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <path d="M16 4L18.3 13.7L28 16L18.3 18.3L16 28L13.7 18.3L4 16L13.7 13.7L16 4Z" fill="#D8C19A"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="note-actions" id="note-actions">
+            <button type="button" class="btn-primary btn-open-note" id="btn-open-note">
+              <span>ABRIR MI NOTITA</span>
+            </button>
+
+            <button type="button" class="btn-burgundy btn-save-note" id="btn-save-note" hidden>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>GUARDAR MI NOTITA</span>
+            </button>
+          </div>
+
+          <p class="note-status" id="note-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ESCENA 8. CIERRE FINAL: «FELICES FIESTAS»
+         ======================================================= -->
+    <footer class="scene scene--deep-forest scene-finale" id="escena-cierre" aria-labelledby="title-cierre">
+      <div class="bokeh-layer bokeh-layer--subtle" aria-hidden="true">
+        <span class="bokeh bokeh--1"></span>
+        <span class="bokeh bokeh--3"></span>
+        <span class="bokeh bokeh--5"></span>
+      </div>
+
+      <div class="container container--narrow">
+        <div class="finale-layout">
+          <figure class="finale-tree reveal-up">
+            <div class="photo-frame photo-frame--tree photo-frame--3d">
+              <img
+                src="assets/images/cierre-arbol-navidad.jpg"
+                alt="Árbol de Navidad elegante con luces cálidas y adornos dorados sobre fondo verde bosque profundo"
+                loading="lazy"
+                width="896"
+                height="1120"
+              />
+              <div class="tree-twinkle-layer" aria-hidden="true">
+                <span style="top: 24%; left: 48%; animation-delay: 0s;"></span>
+                <span style="top: 38%; left: 39%; animation-delay: 0.7s;"></span>
+                <span style="top: 44%; left: 57%; animation-delay: 1.4s;"></span>
+                <span style="top: 58%; left: 44%; animation-delay: 0.4s;"></span>
+                <span style="top: 66%; left: 55%; animation-delay: 1.1s;"></span>
+              </div>
+            </div>
+          </figure>
+
+          <div class="finale-message">
+            <div class="finale-star reveal-up" aria-hidden="true">✦</div>
+            <h2 class="finale-quote reveal-up" id="title-cierre">
+              «Lo vivido nos hizo quienes somos. Lo que viene nos dará nuevas razones para sonreír».
+            </h2>
+
+            <div class="editorial-prose editorial-prose--light reveal-up">
+              <p>
+                Deseamos que esta Navidad esté llena de amor, tranquilidad, unión y momentos inolvidables.
+              </p>
+              <p>
+                Que puedas compartir con las personas que más quieres, disfrutar de las pequeñas alegrías y guardar en tu corazón los recuerdos bonitos de este año.
+              </p>
+              <p>
+                Y que el 2027 llegue con salud, esperanza, nuevas oportunidades y muchos sueños por cumplir.
+              </p>
+            </div>
+
+            <div class="finale-signoff reveal-up">
+              <p class="finale-wishes">¡Felices fiestas!</p>
+              <p class="finale-affection">Con mucho cariño,</p>
+              <p class="finale-brand">AJOVER DARNEL</p>
+              <p class="finale-date">18 de diciembre de 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal compatible para móviles si la descarga directa requiere guardar manualmente -->
+  <div class="export-modal" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" hidden>
+    <div class="export-modal__backdrop" id="export-modal-backdrop"></div>
+    <div class="export-modal__dialog">
+      <button type="button" class="export-modal__close" id="export-modal-close" aria-label="Cerrar vista previa">×</button>
+      <h3 class="export-modal__title" id="export-modal-title">Tu notita está lista</h3>
+      <p class="export-modal__hint">Mantén presionada la imagen para guardarla en tu galería o compártela desde aquí.</p>
+      <img id="export-modal-preview" class="export-modal__preview" alt="Tarjeta navideña con tu notita personalizada" />
+      <div class="export-modal__actions">
+        <a id="export-modal-download" class="btn-primary" download="mi-notita-navidad-ajover-darnel-2026.png">DESCARGAR IMAGEN</a>
+        <button type="button" class="btn-secondary" id="export-modal-share" hidden>COMPARTIR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts modulares -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

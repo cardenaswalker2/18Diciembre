@@ -1,0 +1,137 @@
+/* ==========================================================================
+   ANIMACIONES EDITORIALES Y REDUCCIÓN DE MOVIMIENTO
+   ========================================================================== */
+
+@keyframes eqBar {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 13px;
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes sparkleFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -70px)) scale(1.15);
+  }
+}
+
+@keyframes sealPop {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Entrada de bienvenida */
+.welcome-content > * {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: welcomeEnter 0.9s var(--ease-editorial) forwards;
+}
+
+.welcome-content > *:nth-child(1) { animation-delay: 0.1s; }
+.welcome-content > *:nth-child(2) { animation-delay: 0.22s; }
+.welcome-content > *:nth-child(3) { animation-delay: 0.35s; }
+.welcome-content > *:nth-child(4) { animation-delay: 0.48s; }
+.welcome-content > *:nth-child(5) { animation-delay: 0.62s; }
+.welcome-content > *:nth-child(6) { animation-delay: 0.78s; }
+.welcome-content > *:nth-child(7) { animation-delay: 0.9s; }
+
+@keyframes welcomeEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aparición progresiva al hacer scroll */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+}
+
+.reveal-up.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Destellos dorados al abrir la notita */
+.note-sparkle {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFDF8 0%, #D8C19A 60%, transparent 100%);
+  box-shadow: 0 0 10px rgba(216, 193, 154, 0.85);
+  animation: sparkleFloat 1.4s var(--ease-editorial) forwards;
+}
+
+.note-envelope.is-opening-seal .note-envelope__seal {
+  animation: sealPop 0.55s var(--ease-editorial) forwards;
+}
+
+/* Respeto por prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+  }
+
+  .welcome-content > * {
+    opacity: 1;
+    transform: none;
+  }
+}

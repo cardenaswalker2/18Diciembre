@@ -1,0 +1,110 @@
+/* ==========================================================================
+   DISEÑO RESPONSIVE (MOBILE-FIRST)
+   Optimizado para 320px, 360px, 375px, 390px, 430px, tablets y escritorio
+   ========================================================================== */
+
+/* Ajustes finos para pantallas muy estrechas (320px - 374px) */
+@media (max-width: 374px) {
+  .scene {
+    padding: 3.5rem 1rem;
+  }
+
+  .pine-corner {
+    width: 110px;
+    height: 110px;
+  }
+
+  .welcome-envelope {
+    width: 196px;
+    height: 130px;
+  }
+
+  .note-envelope {
+    width: 278px;
+    height: 192px;
+  }
+
+  .note-envelope.is-open {
+    margin-top: 10.5rem;
+  }
+
+  .note-envelope.is-open .note-card {
+    transform: translateX(-50%) translateY(-148px);
+  }
+
+  .note-envelope__pine {
+    width: 82px;
+    height: 82px;
+    top: -24px;
+  }
+
+  .note-envelope__pine--left { left: -14px; }
+  .note-envelope__pine--right { right: -14px; }
+
+  .stationery-card {
+    padding: 1.65rem 1.05rem;
+  }
+}
+
+/* Tablets (>= 720px) */
+@media (min-width: 720px) {
+  .scene {
+    padding: 6.5rem 2rem;
+  }
+
+  .pine-corner {
+    width: 210px;
+    height: 210px;
+  }
+
+  .editorial-split {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 3.5rem;
+  }
+
+  .editorial-split--reverse .editorial-media {
+    order: 2;
+  }
+
+  .editorial-split--reverse .editorial-prose {
+    order: 1;
+  }
+
+  .stationery-card {
+    padding: 3.5rem 3.25rem;
+  }
+
+  .finale-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3.5rem;
+    text-align: left;
+  }
+
+  .finale-message {
+    text-align: left;
+  }
+}
+
+/* Escritorio (>= 1024px) */
+@media (min-width: 1024px) {
+  .chapter-nav {
+    display: block;
+  }
+
+  .scene {
+    padding: 7.5rem 2.5rem;
+  }
+
+  .note-envelope {
+    width: 360px;
+    height: 236px;
+  }
+
+  .note-envelope.is-open {
+    margin-top: 9rem;
+  }
+
+  .note-envelope.is-open .note-card {
+    transform: translateX(-50%) translateY(-135px);
+  }
+}
