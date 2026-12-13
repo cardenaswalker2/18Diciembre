@@ -19,7 +19,7 @@ export function initMusicController() {
   audioEl.volume = 0.35;
   audioEl.loop = false;
 
-  const START_OFFSET_SECONDS = 10;
+  const START_OFFSET_SECONDS = 0;
   let isPlaying = false;
   let useSynthFallback = false;
   let audioCtx = null;
