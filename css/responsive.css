@@ -88,16 +88,6 @@
     width: min(195px, 100%);
   }
 
-  .finale-tree-row {
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 3rem;
-    text-align: left;
-  }
-
-  .finale-message--centered {
-    text-align: left;
-  }
-
   .welcome-cali__frame {
     padding: 6px;
     border-radius: 999px 999px 22px 22px;
