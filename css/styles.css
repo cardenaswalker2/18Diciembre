@@ -1473,6 +1473,21 @@ a {
   text-align: center;
 }
 
+.finale-tree-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  width: 100%;
+  max-width: 880px;
+}
+
+.finale-tree {
+  margin: 0 auto;
+  max-width: 320px;
+  width: 100%;
+}
+
 .finale-star {
   font-size: 1.4rem;
   color: var(--color-champagne);
