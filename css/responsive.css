@@ -83,6 +83,22 @@
   .welcome-cali {
     width: min(300px, 100%);
   }
+
+  .welcome-cali__frame {
+    padding: 6px;
+    border-radius: 999px 999px 22px 22px;
+  }
+
+  .welcome-cali__frame img {
+    aspect-ratio: 3 / 4;
+    object-position: top center;
+    border-radius: 999px 999px 17px 17px;
+  }
+
+  .welcome-envelope {
+    width: 236px;
+    height: 156px;
+  }
 }
 
 /* Escritorio (>= 1024px) */
