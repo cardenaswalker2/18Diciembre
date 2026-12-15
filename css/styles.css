@@ -455,9 +455,25 @@ a {
   max-width: 540px;
 }
 
+.welcome-hosts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
 .welcome-cali {
   margin: 0;
-  width: 100px;
+  width: 88px;
+}
+
+.welcome-host-name {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
 }
 
 .welcome-cali__frame {
