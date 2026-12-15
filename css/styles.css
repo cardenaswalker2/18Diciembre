@@ -439,11 +439,43 @@ a {
 .welcome-content {
   position: relative;
   z-index: 2;
-  max-width: 600px;
+  max-width: 960px;
   width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.welcome-copy {
   display: flex;
   flex-direction: column;
   align-items: center;
+  max-width: 540px;
+}
+
+.welcome-cali {
+  margin: 0;
+  width: min(168px, 44vw);
+}
+
+.welcome-cali__frame {
+  position: relative;
+  padding: 6px;
+  border-radius: 999px 999px 22px 22px;
+  background: linear-gradient(155deg, rgba(216, 193, 154, 0.72) 0%, rgba(184, 154, 98, 0.25) 100%);
+  box-shadow:
+    0 24px 55px rgba(8, 16, 12, 0.55),
+    0 0 36px rgba(216, 193, 154, 0.18);
+}
+
+.welcome-cali__frame img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 999px 999px 17px 17px;
 }
 
 .welcome-star {
@@ -1381,20 +1413,34 @@ a {
   padding: var(--space-xl) 1.25rem var(--space-2xl);
 }
 
-.finale-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-lg);
+.finale-layout--wide {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 2.5rem;
 }
 
-.finale-tree {
+.finale-group-photo {
   margin: 0 auto;
-  max-width: 360px;
   width: 100%;
+  max-width: 880px;
 }
 
-.finale-message {
+.photo-frame--widescreen {
+  background: linear-gradient(145deg, rgba(216, 193, 154, 0.22) 0%, rgba(28, 47, 38, 0.92) 100%);
+  border-color: rgba(216, 193, 154, 0.45);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.5),
+    0 0 48px rgba(216, 193, 154, 0.14);
+}
+
+.photo-frame--widescreen img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.finale-message--centered {
+  max-width: 680px;
   text-align: center;
 }
 
