@@ -75,8 +75,7 @@ body {
 }
 
 body.is-locked {
-  overflow: hidden;
-  height: 100dvh;
+  overflow-x: hidden;
 }
 
 img {
@@ -458,7 +457,7 @@ a {
 
 .welcome-cali {
   margin: 0;
-  width: 108px;
+  width: 100px;
 }
 
 .welcome-cali__frame {
@@ -532,8 +531,8 @@ a {
 
 .welcome-envelope {
   position: relative;
-  width: 184px;
-  height: 120px;
+  width: 172px;
+  height: 112px;
   margin: 0 auto;
   cursor: pointer;
   transform-style: preserve-3d;
